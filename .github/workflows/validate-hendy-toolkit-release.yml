@@ -1,0 +1,85 @@
+name: Validate HENDY Windows Toolkit Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Existing HENDY Windows Toolkit release tag to validate"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate public x86/x64 release assets
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'hendy-windows-toolkit-v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check release assets and checksum manifest
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const tag = context.eventName === "release"
+              ? context.payload.release.tag_name
+              : core.getInput("tag_name", { required: true }).trim();
+
+            if (!tag.startsWith("hendy-windows-toolkit-v")) {
+              core.setFailed("Tag must start with hendy-windows-toolkit-v.");
+              return;
+            }
+
+            const response = await github.rest.repos.getReleaseByTag({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              tag
+            });
+            const release = response.data;
+
+            if (release.draft || release.prerelease) {
+              core.setFailed("A public stable release is required.");
+              return;
+            }
+
+            const assets = release.assets || [];
+            const names = new Set(assets.map((asset) => asset.name.toLowerCase()));
+            const required = [
+              "hendy-windows-toolkit-setup-x86.exe",
+              "hendy-windows-toolkit-setup-x64.exe",
+              "sha256sums.txt"
+            ];
+            const missing = required.filter((name) => !names.has(name));
+            if (missing.length) {
+              core.setFailed("Release is missing required assets: " + missing.join(", "));
+              return;
+            }
+
+            const checksum = assets.find((asset) => asset.name.toLowerCase() === "sha256sums.txt");
+            if (!checksum || checksum.size <= 0) {
+              core.setFailed("SHA256SUMS.txt must be a non-empty release asset.");
+              return;
+            }
+
+            const setupAssets = required.slice(0, 2).map((name) =>
+              assets.find((asset) => asset.name.toLowerCase() === name)
+            );
+            for (const asset of setupAssets) {
+              if (!asset || asset.size <= 0 || !asset.browser_download_url.startsWith("https://github.com/")) {
+                core.setFailed("A required Setup asset is empty or does not have a GitHub HTTPS download URL.");
+                return;
+              }
+            }
+
+            const rows = setupAssets.concat([checksum]).map((asset) =>
+              "| " + asset.name + " | " + (asset.size / 1024 / 1024).toFixed(2) + " MB | [GitHub asset](" + asset.browser_download_url + ") |"
+            );
+            await core.summary
+              .addHeading("HENDY Windows Toolkit release assets")
+              .addRaw("| Asset | Size | Download |\n|---|---:|---|\n" + rows.join("\n"))
+              .addLink("Open release", release.html_url)
+              .write();
+
+            core.info("Validated required x86/x64 installer assets for " + tag + ".")
