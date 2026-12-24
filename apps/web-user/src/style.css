@@ -12,3 +12,27 @@
 /* Public HENDY Digital services navigation. */
 .footer-service-link{color:var(--mint);font-size:10px;font-weight:800;text-decoration:none}
 .footer-service-link:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+
+
+/* HENDY Windows Toolkit public release card. */
+.toolkit-section{padding-top:30px}
+.toolkit-release-card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(240px,.7fr);gap:22px;padding:22px;border:1px solid #2b4562;border-radius:18px;background:linear-gradient(135deg,#132743,#0d192c 72%);box-shadow:0 18px 48px #0003}
+.toolkit-release-topline{display:flex;align-items:center;gap:14px}
+.toolkit-release-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#4edfc5,#768cff);color:#081526;font-size:25px;font-weight:950;box-shadow:0 8px 24px #56ddc333}
+.toolkit-release-kicker{font-size:9px;letter-spacing:.14em;font-weight:900;color:var(--mint)}
+.toolkit-release-topline h3{font-size:22px;margin:4px 0 3px;letter-spacing:-.03em}
+.toolkit-release-topline small{font-size:10px;color:#8fa3c1}
+.toolkit-release-notes{font-size:12px;line-height:1.7;color:#b6c5dc;white-space:pre-wrap;overflow-wrap:anywhere;margin:18px 0 0}
+.toolkit-release-warning{font-size:11px;line-height:1.5;color:#ffd58a;background:#49391b55;border:1px solid #81632c;border-radius:9px;padding:9px 11px;margin:12px 0 0}
+.toolkit-release-downloads{display:grid;align-content:start;gap:9px}
+.toolkit-download-button{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 13px;border-radius:10px;text-decoration:none;font-size:11px;font-weight:850}
+.toolkit-download-button.primary{color:#061523;background:linear-gradient(110deg,#63e2c5,#a0f1d9)}
+.toolkit-download-button.secondary{color:#e5efff;background:#172a45;border:1px solid #3a526f}
+.toolkit-download-button small{font-size:9px;opacity:.72;white-space:nowrap}
+.toolkit-checksum-link,.toolkit-release-page-link{font-size:10px;font-weight:800;color:var(--mint);text-decoration:none}
+.toolkit-checksum-missing{font-size:10px;color:#8b9bb4}
+.toolkit-release-empty{display:flex;align-items:center;gap:15px;padding:20px;border:1px dashed #344963;border-radius:16px;background:#101b2d88;color:#dce8fa}
+.toolkit-release-empty p{font-size:11px;line-height:1.6;color:#94a8c4;margin:7px 0}
+.toolkit-release-empty a{font-size:10px;color:var(--mint);font-weight:800;text-decoration:none}
+@media(max-width:720px){.toolkit-release-card{grid-template-columns:1fr;padding:16px}.toolkit-release-downloads{grid-template-columns:1fr 1fr}.toolkit-checksum-link,.toolkit-checksum-missing,.toolkit-release-page-link{grid-column:1/-1}.toolkit-release-topline h3{font-size:19px}}
+@media(max-width:420px){.toolkit-release-downloads{grid-template-columns:1fr}.toolkit-release-topline{align-items:flex-start}.toolkit-release-icon{flex-basis:42px;width:42px;height:42px}}

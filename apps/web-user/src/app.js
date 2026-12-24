@@ -3,6 +3,7 @@ import { renderMobileLayout } from "./layouts/MobileAppStoreLayout.js";
 import { renderDesktopLayout } from "./layouts/DesktopPortalLayout.js";
 import { renderPlatformDownloadActions } from "./components/PlatformDownloadActions.js";
 import { safeHref } from "./shared/ui.js";
+import { loadHendyToolkitRelease } from "./components/HendyToolkitRelease.js";
 
 const API_BASE = (globalThis.HENDY_CONFIG?.apiBaseUrl || "/api").replace(/\/$/, "");
 const $ = (selector) => document.querySelector(selector);
@@ -87,3 +88,4 @@ $("#search").addEventListener("input", (event) => {
 });
 window.addEventListener("resize", () => renderCatalog());
 loadReleases();
+loadHendyToolkitRelease(document.querySelector('#toolkit-release-content'));
